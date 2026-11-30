@@ -633,7 +633,7 @@ textarea:focus-visible {
   width: calc(100% + 2 * var(--page-gutter));
   min-height: 104px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
   gap: 0;
   margin: 24px 0 0 calc(-1 * var(--page-gutter));
@@ -2195,6 +2195,10 @@ textarea:focus-visible {
 
   .validation-item:nth-child(2) {
     border-right: 0;
+  }
+
+  .validation-item:last-child {
+    grid-column: 1 / -1;
   }
 
   .validation-item:nth-child(-n + 2) {
