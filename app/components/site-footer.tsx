@@ -45,7 +45,7 @@ export function SiteFooter() {
     <>
       <aside className="commercial-notice">
         <span className="notice-icon" aria-hidden="true">i</span>
-        <p><strong>Aviso comercial:</strong> El servicio está sujeto a la disponibilidad de equipos propios o de proveedores asociados. La cobertura y las condiciones se confirmarán al consultar.</p>
+        <p><strong>Aviso comercial:</strong> La disponibilidad de equipos, la cobertura y las condiciones se confirman para cada solicitud.</p>
       </aside>
 
       <footer className="site-footer">
@@ -55,16 +55,16 @@ export function SiteFooter() {
               <Brand />
               <span className="footer-brand__rule" aria-hidden="true" />
               <p className="footer-brand__description">
-                Soluciones de acceso en altura para proyectos en Arequipa y alrededores.
+                Opciones de alquiler de plataformas elevadoras para trabajos en altura en Arequipa.
               </p>
               <p className="footer-area-tag">
                 <span className="footer-icon"><FooterIcon name="location" /></span>
-                <span>Atención en Arequipa y alrededores</span>
+                <span>Proyectos en Arequipa</span>
               </p>
             </section>
 
             <section className="footer-column footer-company" aria-labelledby="footer-contact-title">
-              <h2 id="footer-contact-title"><span className="footer-icon"><FooterIcon name="support" /></span>Contáctanos</h2>
+              <h2 id="footer-contact-title"><span className="footer-icon"><FooterIcon name="support" /></span>Contacto</h2>
               <ul className="footer-contact-list">
                 {email && (
                   <li>
@@ -79,12 +79,12 @@ export function SiteFooter() {
                   </li>
                 )}
                 <li><span className="footer-icon"><FooterIcon name="location" /></span><span>Arequipa, Perú</span></li>
-                <li><span className="footer-icon"><FooterIcon name="area" /></span><span>Atención en Arequipa y alrededores</span></li>
+                <li><span className="footer-icon"><FooterIcon name="area" /></span><span>Consulta cobertura según tu ubicación</span></li>
               </ul>
             </section>
 
             <nav className="footer-column footer-nav" aria-labelledby="footer-explore-title">
-              <h2 id="footer-explore-title"><span className="footer-icon"><FooterIcon name="grid" /></span>Explora</h2>
+              <h2 id="footer-explore-title"><span className="footer-icon"><FooterIcon name="grid" /></span>Navegación</h2>
               <ul>
                 {footerNavigation.map(([label, href]) => (
                   <li key={label}><a href={href}><span aria-hidden="true">›</span>{label}</a></li>
@@ -96,9 +96,9 @@ export function SiteFooter() {
               <div className="footer-whatsapp-card">
                 <span className="footer-contact__icon"><WhatsAppIcon /></span>
                 <div className="footer-contact__copy">
-                  <h2 id="footer-whatsapp-title">¿Tienes un proyecto en altura?</h2>
+                  <h2 id="footer-whatsapp-title">¿Buscas una plataforma para un trabajo en altura?</h2>
                   <a className="footer-whatsapp-button" href={whatsappLinks.footer} target="_blank" rel="noopener noreferrer">
-                    Escríbenos por WhatsApp <span aria-hidden="true">→</span>
+                    Consultar disponibilidad por WhatsApp <span aria-hidden="true">→</span>
                   </a>
                 </div>
               </div>

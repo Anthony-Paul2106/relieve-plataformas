@@ -134,7 +134,7 @@ export function ContactForm() {
           kind: "error",
           message:
             result.message ??
-            "No se pudo enviar la solicitud. Inténtalo nuevamente más tarde.",
+            "No se pudo enviar la solicitud. Inténtalo nuevamente más tarde o contáctanos por WhatsApp.",
         });
         return;
       }
@@ -143,14 +143,14 @@ export function ContactForm() {
         kind: "success",
         message:
           result.message ??
-          "El servidor de correo aceptó tu solicitud para envío.",
+          "Recibimos tu solicitud. La entrega final depende del proveedor de correo.",
       });
       trackContactLead();
     } catch {
       setFeedback({
         kind: "error",
         message:
-          "No se pudo confirmar el resultado del envío. Revisa tu conexión e inténtalo más tarde.",
+          "No pudimos confirmar el envío. Revisa tu conexión antes de volver a intentarlo o escríbenos por WhatsApp.",
       });
     } finally {
       setIsSubmitting(false);
@@ -191,13 +191,13 @@ export function ContactForm() {
           </div>
           <div className="form-row">
             <div className="form-field">
-              <label className="form-label" htmlFor="contact-name"><FieldIcon name="user"/><span>Nombre completo</span></label>
+              <label className="form-label" htmlFor="contact-name"><FieldIcon name="user"/><span>Nombre y apellido</span></label>
               <input
                 id="contact-name"
                 name="nombre"
                 maxLength={120}
                 autoComplete="name"
-                placeholder="Tu nombre"
+                placeholder="Escribe tu nombre"
                 required
                 aria-required="true"
                 aria-invalid={Boolean(errors.nombre)}
@@ -218,7 +218,7 @@ export function ContactForm() {
                 inputMode="tel"
                 maxLength={32}
                 autoComplete="tel"
-                placeholder="Tu número de contacto"
+                placeholder="Escribe tu teléfono"
                 required
                 aria-required="true"
                 aria-invalid={Boolean(errors.telefono)}
@@ -250,23 +250,23 @@ export function ContactForm() {
             )}
           </div>
           <div className="form-field">
-            <label className="form-label" htmlFor="contact-project"><FieldIcon name="project"/><span>{"Cu\u00e9ntanos sobre tu proyecto"} <span className="optional-label">(opcional)</span></span></label>
+            <label className="form-label" htmlFor="contact-project"><FieldIcon name="project"/><span>{"Detalles del trabajo"} <span className="optional-label">(opcional)</span></span></label>
             <textarea
               id="contact-project"
               name="proyecto"
               rows={4}
               maxLength={2000}
-              placeholder="Tipo de trabajo, ubicación y altura aproximada"
+              placeholder="Indica el tipo de trabajo, la ubicación, la fecha requerida y la altura aproximada."
             />
           </div>
           <button className="button button-primary" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Enviando…" : "Enviar solicitud"}
+            {isSubmitting ? "Enviando…" : "Enviar solicitud de cotización"}
             {!isSubmitting && <span aria-hidden="true">→</span>}
           </button>
           <div className="form-disclaimer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg>
             <small id="form-disclaimer">
-              {"Tus datos se enviar\u00e1n por correo para atender esta solicitud."}
+              {"Usaremos tus datos para responder esta solicitud de cotización."}
             </small>
           </div>
         </form>

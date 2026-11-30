@@ -95,10 +95,10 @@ export function WhatsAppBubble() {
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={isAway ? -1 : undefined}
-            aria-label="¿Tienes un proyecto en altura? Escríbenos por WhatsApp. Se abrirá en una pestaña nueva."
+            aria-label="Consulta la disponibilidad de una plataforma elevadora por WhatsApp. Se abrirá en una pestaña nueva."
           >
-            <span>¿Tienes un proyecto en altura?</span>
-            <strong>Escríbenos <span className="whatsapp-bubble__arrow" aria-hidden="true">→</span></strong>
+            <span>¿Buscas una plataforma para un trabajo en altura?</span>
+            <strong>Consultar disponibilidad <span className="whatsapp-bubble__arrow" aria-hidden="true">→</span></strong>
           </a>
           <button
             className="whatsapp-bubble__close"
@@ -118,7 +118,7 @@ export function WhatsAppBubble() {
         target="_blank"
         rel="noopener noreferrer"
         tabIndex={isAway ? -1 : undefined}
-        aria-label="Abrir WhatsApp para solicitar una cotización. Se abrirá en una pestaña nueva."
+        aria-label="Consultar disponibilidad por WhatsApp. Se abrirá en una pestaña nueva."
       >
         <WhatsAppIcon />
       </a>

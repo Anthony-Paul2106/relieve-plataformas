@@ -3,9 +3,9 @@ import { ContactForm } from "./contact-form";
 import { getExistingPublicImage } from "../lib/public-images";
 
 const contactBenefits = [
-  { icon: "shield", label: "Atenci\u00f3n personalizada" },
-  { icon: "calendar", label: "Respuesta r\u00e1pida" },
-  { icon: "helmet", label: "Coordinaci\u00f3n seg\u00fan tu proyecto" },
+  { icon: "shield", label: "Revisi\u00f3n de tu requerimiento" },
+  { icon: "calendar", label: "Consulta de disponibilidad" },
+  { icon: "helmet", label: "Evaluaci\u00f3n seg\u00fan fecha y ubicaci\u00f3n" },
 ] as const;
 
 function ContactIcon({ name }: { name: (typeof contactBenefits)[number]["icon"] | "location" }) {
@@ -42,14 +42,14 @@ export function ContactSection() {
             />
           </div>
           <span className="contact-title-rule" aria-hidden="true" />
-          <span className="contact-kicker">{"CU\u00c9NTANOS TU PROYECTO"}</span>
+          <span className="contact-kicker">{"CU\u00c9NTANOS QU\u00c9 NECESITAS"}</span>
           <h2 id="contact-title">Solicita una <span>{"cotizaci\u00f3n"}</span></h2>
-          <p>{"D\u00e9janos tus datos y coordinaremos contigo la disponibilidad del servicio."}</p>
+          <p>{"Comparte los datos de tu solicitud. Revisaremos la informaci\u00f3n y las opciones disponibles para cotizar."}</p>
           <div className="contact-detail">
             <span className="detail-mark"><ContactIcon name="location" /></span>
             <div>
               <strong>ELEVA</strong>
-              <span>Servicio en Arequipa y alrededores</span>
+              <span>Consultas para proyectos en Arequipa</span>
             </div>
           </div>
         </div>

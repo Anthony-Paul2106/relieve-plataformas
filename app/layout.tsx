@@ -5,9 +5,9 @@ import { getSiteUrl } from "./lib/site-config";
 import "./globals.css";
 
 const siteUrl = getSiteUrl();
-const title = "Alquiler de Plataformas Elevadoras en Arequipa | ELEVA";
+const title = "Alquiler de plataformas elevadoras en Arequipa | ELEVA";
 const description =
-  "Consulta por alquiler de plataformas elevadoras para mantenimiento, montaje y trabajos en altura en Arequipa. Disponibilidad y condiciones sujetas a confirmación.";
+  "Consulta opciones de alquiler de plataformas elevadoras en Arequipa. Indica el tipo de trabajo, la ubicación y la fecha para revisar disponibilidad y condiciones.";
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
           images: [
             {
               url: new URL("/images/hero.webp", siteUrl).toString(),
-              alt: "Plataforma elevadora articulada ELEVA.",
+              alt: "Imagen ilustrativa de una plataforma elevadora articulada junto a una fachada.",
             },
           ],
         }
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
           images: [
             {
               url: new URL("/images/hero.webp", siteUrl).toString(),
-              alt: "Plataforma elevadora articulada ELEVA.",
+            alt: "Imagen ilustrativa de una plataforma elevadora articulada junto a una fachada.",
             },
           ],
         }

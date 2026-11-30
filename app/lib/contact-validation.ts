@@ -10,6 +10,11 @@ export type ContactValues = {
 export type ContactFieldErrors = Partial<Record<ContactField, string>>;
 
 const CONTROL_CHARACTERS = /[\u0000-\u001F\u007F-\u009F]/g;
+const SIMPLE_EMAIL_PATTERN = /^(?=.{1,254}$)(?=.{1,64}@)[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])$/;
+
+export function isSimpleEmailAddress(value: string): boolean {
+  return SIMPLE_EMAIL_PATTERN.test(value);
+}
 
 function normalizeSingleLine(value: string): string {
   return value
@@ -42,7 +47,7 @@ export function validateContactField(
   const value = rawValue.trim();
 
   if (name === "nombre") {
-    return value ? undefined : "Escribe tu nombre completo.";
+    return value ? undefined : "Ingresa tu nombre y apellido.";
   }
 
   if (name === "telefono") {
@@ -60,8 +65,8 @@ export function validateContactField(
     return undefined;
   }
 
-  if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
-    return "Ingresa un correo válido o deja este campo vacío.";
+  if (value && !isSimpleEmailAddress(value)) {
+    return "Ingresa un correo válido o deja el campo vacío.";
   }
 
   return undefined;

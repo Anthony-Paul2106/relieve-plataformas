@@ -5,23 +5,23 @@ import { FaqSection } from "./faq-section";
 const validationItems = [
   {
     icon: "shield",
-    title: "Seguridad y certificación",
-    detail: "Documentación de la unidad: por confirmar.",
+    title: "Documentación de la unidad",
+    detail: "Consulta la documentación correspondiente al equipo ofertado.",
   },
   {
     icon: "operator",
-    title: "Operador",
-    detail: "Disponibilidad y calificación por confirmar.",
+    title: "Servicio con operador",
+    detail: "Disponibilidad y condiciones sujetas a la unidad solicitada.",
   },
   {
     icon: "tools",
-    title: "Soporte técnico",
-    detail: "Alcance durante el servicio por confirmar.",
+    title: "Soporte durante el servicio",
+    detail: "El alcance se detalla según las condiciones de la cotización.",
   },
   {
     icon: "calendar",
-    title: "Alquiler por período",
-    detail: "Día, semana o mes: condiciones por confirmar.",
+    title: "Período de alquiler",
+    detail: "Consulta las opciones y condiciones para el período requerido.",
   },
 ] as const;
 
@@ -32,7 +32,7 @@ function ServicioCard({ title, description, image }: (typeof services)[number]) 
         <Image
           className="servicio-card-image"
           src={image}
-          alt={title}
+          alt={`Imagen ilustrativa de ${title.toLowerCase()}.`}
           width={1536}
           height={1024}
           sizes="(max-width: 380px) calc(100vw - 32px), (max-width: 760px) calc(100vw - 32px), (max-width: 1050px) calc((100vw - 70px) / 2), (max-width: 1263px) calc((100vw - 108px) / 3), 385px"
@@ -63,8 +63,12 @@ export function ServicesSection() {
     <section className="services section" id="servicios" aria-labelledby="services-title">
       <div className="services-title-row">
         <span className="services-title-mark" aria-hidden="true" />
-        <h2 id="services-title">Nuestros Servicios</h2>
+        <h2 id="services-title">Nuestros servicios</h2>
       </div>
+
+      <p className="services-intro">
+        Instalación, montaje y mantenimiento para proyectos comerciales e industriales.
+      </p>
 
       <ul className="servicio-card-grid">
         {services.map((service) => <ServicioCard key={service.title} {...service} />)}

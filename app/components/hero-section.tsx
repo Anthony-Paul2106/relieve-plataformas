@@ -14,7 +14,7 @@ export function HeroSection() {
             <Image
               className="hero-image"
               src={heroImage}
-              alt="Plataforma articulada ELEVA trabajando junto a una fachada."
+              alt="Imagen ilustrativa de una plataforma elevadora articulada junto a una fachada."
               fill
               sizes="(min-width: 1601px) 1600px, 100vw"
               priority
@@ -22,30 +22,30 @@ export function HeroSection() {
           ) : null}
         </div>
         <div className="hero-copy">
-          <p className="hero-eyebrow">PLATAFORMA ARTICULADA</p>
+          <p className="hero-eyebrow">ALQUILER DE PLATAFORMAS ELEVADORAS</p>
           <h1 id="hero-title">
             <span>Alquiler de</span>
-            <span>Plataforma</span>
-            <span className="hero-title-accent">Elevadora</span>
+            <span>Plataformas</span>
+            <span className="hero-title-accent">Elevadoras</span>
           </h1>
-          <p className="hero-model">JLG 600 — Articulada</p>
+          <p className="hero-model">JLG 600 · Articulada</p>
           <span className="hero-accent-rule" aria-hidden="true" />
           <p className="hero-description">
-            Alcance, seguridad y productividad para trabajos en altura.
+            Opciones de acceso en altura para instalación, montaje y mantenimiento en Arequipa.
           </p>
           <a
             className="button hero-cta"
             href={whatsappLinks.project}
-            aria-label="Solicita tu cotización por WhatsApp"
+            aria-label="Consultar disponibilidad por WhatsApp"
             target="_blank"
             rel="noopener noreferrer"
           >
             <WhatsAppOutlineIcon />
-            <span>Solicita tu cotización</span>
+            <span>Consultar disponibilidad</span>
             <span className="hero-cta-arrow" aria-hidden="true">→</span>
           </a>
           <p className="hero-availability">
-            Disponibilidad y configuración del equipo por confirmar.
+            Comparte el tipo de trabajo, la ubicación y la fecha para revisar las opciones disponibles.
           </p>
         </div>
         <span className="hero-edge-accent" aria-hidden="true" />

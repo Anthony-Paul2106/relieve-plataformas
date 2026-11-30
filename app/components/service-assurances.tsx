@@ -72,9 +72,10 @@ export function ServiceAssurances() {
         ))}
       </ul>
       <p className="spec-disclaimer">
-        Ficha referencial JLG 600AJ. Altura de plataforma: 18.47 m; alcance: 12.1 m.
-        La capacidad puede figurar como 227 o 230 kg según norma y versión. Confirmar
-        serie, configuración y disponibilidad del equipo antes de cotizar.
+        Datos referenciales de la ficha JLG 600AJ. Altura de plataforma: 18.47 m;
+        alcance horizontal: 12.1 m. La capacidad puede figurar como 227 o 230 kg,
+        según norma y versión. La serie, configuración y disponibilidad se confirman
+        antes de cotizar.
       </p>
     </section>
   );

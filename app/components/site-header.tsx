@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { whatsappLinks } from "./content";
 import { WhatsAppOutlineIcon } from "./whatsapp-icon";
 
@@ -12,19 +12,8 @@ const navigation = [
   ["Contacto", "#contacto"],
 ] as const;
 
-const subscribeToHydration = () => () => {};
-const getClientHydrationSnapshot = () => true;
-const getServerHydrationSnapshot = () => false;
-
 export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const clientReady = useSyncExternalStore(
-    subscribeToHydration,
-    getClientHydrationSnapshot,
-    getServerHydrationSnapshot,
-  );
-  const [lastPointerEvent, setLastPointerEvent] = useState("ninguno");
-  const [lastClickEvent, setLastClickEvent] = useState("ninguno");
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const navigationRef = useRef<HTMLElement>(null);
   const focusMenuOnOpenRef = useRef(false);
@@ -114,13 +103,13 @@ export function SiteHeader() {
         <a
           className="button button-header"
           href={whatsappLinks.header}
-          aria-label="Cotiza por WhatsApp"
+          aria-label="Consultar disponibilidad por WhatsApp"
           target="_blank"
           rel="noopener noreferrer"
         >
           <WhatsAppOutlineIcon />
-          <span className="button-header-long">Cotiza por WhatsApp</span>
-          <span className="button-header-short" aria-hidden="true">Cotiza</span>
+          <span className="button-header-long">Consultar disponibilidad</span>
+          <span className="button-header-short" aria-hidden="true">Consultar</span>
         </a>
         <button
           className={`mobile-menu-toggle${isMenuOpen ? " mobile-menu-toggle--open" : ""}`}
@@ -129,14 +118,7 @@ export function SiteHeader() {
           aria-label={isMenuOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
           aria-expanded={isMenuOpen}
           aria-controls="main-navigation"
-          onPointerDown={() => {
-            setLastPointerEvent("pointerdown recibido");
-          }}
-          onPointerUp={(event) => {
-            setLastPointerEvent(`pointerup recibido (botón ${event.button})`);
-          }}
           onClick={(event) => {
-            setLastClickEvent(`click recibido (detail ${event.detail})`);
             toggleMenu(event.detail === 0);
           }}
         >
@@ -145,16 +127,6 @@ export function SiteHeader() {
           <span aria-hidden="true" />
         </button>
       </div>
-      {process.env.NODE_ENV !== "production" && (
-        <output className="mobile-menu-diagnostic" aria-live="polite">
-          <strong>Diagnóstico del menú (desarrollo)</strong>
-          <span>{clientReady ? "React: hidratado" : "React: esperando hidratación"}</span>
-          <span>Menú renderizado en DOM: sí (CSS controla visibilidad)</span>
-          <span>Estado: {isMenuOpen ? "abierto" : "cerrado"}</span>
-          <span>Puntero: {lastPointerEvent}</span>
-          <span>Click: {lastClickEvent}</span>
-        </output>
-      )}
     </header>
   );
 }

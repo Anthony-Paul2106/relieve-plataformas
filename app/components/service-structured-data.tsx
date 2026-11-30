@@ -3,7 +3,7 @@ const serviceData = {
   "@type": "Service",
   name: "Alquiler de plataformas elevadoras",
   description:
-    "Opciones de alquiler de plataformas elevadoras en Arequipa para mantenimiento, montaje y trabajos en altura. Disponibilidad y condiciones sujetas a confirmación.",
+    "Opciones de alquiler de plataformas elevadoras en Arequipa para trabajos de instalación, montaje y mantenimiento en altura. Disponibilidad y condiciones se confirman para cada solicitud.",
   areaServed: "Arequipa",
   provider: {
     "@type": "Organization",

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import {
+  isSimpleEmailAddress,
   normalizeContactValues,
   validateContact,
 } from "../../lib/contact-validation";
@@ -90,10 +91,6 @@ function classifySmtpError(error: unknown): {
   };
 }
 
-function isValidEmail(value: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
-}
-
 function jsonResponse(
   body: Record<string, unknown>,
   status = 200,
@@ -110,6 +107,13 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function getString(value: unknown): string {
   return typeof value === "string" ? value : "";
+}
+
+function hasInvalidFieldTypes(payload: Record<string, unknown>): boolean {
+  const contactFields = ["nombre", "telefono", "correo", "proyecto", "website"];
+  return contactFields.some((field) => {
+    return field in payload && typeof payload[field] !== "string";
+  });
 }
 
 async function readLimitedBody(request: Request): Promise<string> {
@@ -183,19 +187,33 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!request.headers.get("content-type")?.includes("application/json")) {
+  const contentType = request.headers.get("content-type") ?? "";
+  const mediaType = contentType.split(";", 1)[0].trim().toLowerCase();
+  if (mediaType !== "application/json") {
     logContactDiagnostic("content_type_rejected");
     return jsonResponse(
-      { status: "error", message: "El formato de la solicitud no es válido." },
+      { status: "error", message: "No pudimos leer la solicitud. Revisa el formato e inténtalo nuevamente." },
       415,
     );
   }
 
-  const contentLength = Number(request.headers.get("content-length") ?? 0);
-  if (contentLength > MAX_BODY_BYTES) {
+  const rawContentLength = request.headers.get("content-length");
+  const contentLength = rawContentLength === null ? undefined : Number(rawContentLength);
+  if (
+    contentLength !== undefined &&
+    (!Number.isSafeInteger(contentLength) || contentLength < 0)
+  ) {
+    logContactDiagnostic("content_length_invalid");
+    return jsonResponse(
+      { status: "error", message: "No se pudo procesar la solicitud." },
+      400,
+    );
+  }
+
+  if (contentLength !== undefined && contentLength > MAX_BODY_BYTES) {
     logContactDiagnostic("body_too_large");
     return jsonResponse(
-      { status: "error", message: "La solicitud excede el tamaño permitido." },
+      { status: "error", message: "La solicitud supera el tamaño permitido. Reduce el texto e inténtalo nuevamente." },
       413,
     );
   }
@@ -207,14 +225,14 @@ export async function POST(request: Request) {
     if (error instanceof RangeError) {
       logContactDiagnostic("body_too_large");
       return jsonResponse(
-        { status: "error", message: "La solicitud excede el tamaño permitido." },
+        { status: "error", message: "La solicitud supera el tamaño permitido. Reduce el texto e inténtalo nuevamente." },
         413,
       );
     }
 
     logContactDiagnostic("request_body_read_error");
     return jsonResponse(
-      { status: "error", message: "El formato de la solicitud no es vÃ¡lido." },
+      { status: "error", message: "No pudimos leer la solicitud. Revisa el formato e inténtalo nuevamente." },
       400,
     );
   }
@@ -225,7 +243,7 @@ export async function POST(request: Request) {
   } catch {
     logContactDiagnostic("invalid_json");
     return jsonResponse(
-      { status: "error", message: "El formato de la solicitud no es válido." },
+      { status: "error", message: "No pudimos leer la solicitud. Revisa el formato e inténtalo nuevamente." },
       400,
     );
   }
@@ -233,7 +251,15 @@ export async function POST(request: Request) {
   if (!isRecord(payload)) {
     logContactDiagnostic("invalid_payload_shape");
     return jsonResponse(
-      { status: "error", message: "El formato de la solicitud no es válido." },
+      { status: "error", message: "No pudimos leer la solicitud. Revisa el formato e inténtalo nuevamente." },
+      400,
+    );
+  }
+
+  if (hasInvalidFieldTypes(payload)) {
+    logContactDiagnostic("invalid_contact_field_types");
+    return jsonResponse(
+      { status: "error", message: "No se pudo procesar la solicitud." },
       400,
     );
   }
@@ -259,7 +285,7 @@ export async function POST(request: Request) {
     return jsonResponse(
       {
         status: "error",
-        message: "La descripción no puede superar los 2,000 caracteres.",
+        message: "La descripci\u00f3n del trabajo no puede superar los 2,000 caracteres.",
       },
       400,
     );
@@ -273,7 +299,7 @@ export async function POST(request: Request) {
     return jsonResponse(
       {
         status: "invalid",
-        message: "Revisa los campos indicados e inténtalo de nuevo.",
+        message: "Revisa los campos se\u00f1alados e int\u00e9ntalo nuevamente.",
         fieldErrors,
       },
       400,
@@ -302,7 +328,7 @@ export async function POST(request: Request) {
   }
   if (!smtpUser) {
     missingEnvironment.push("SMTP_USER");
-  } else if (!isValidEmail(smtpUser)) {
+  } else if (!isSimpleEmailAddress(smtpUser)) {
     invalidEnvironment.push("SMTP_USER");
   }
   if (!process.env.SMTP_PASSWORD?.trim()) {
@@ -313,7 +339,7 @@ export async function POST(request: Request) {
   if (!recipient) {
     missingEnvironment.push("CONTACT_EMAIL");
   } else if (
-    !isValidEmail(recipient) ||
+    !isSimpleEmailAddress(recipient) ||
     recipient.toLowerCase().endsWith("@example.com")
   ) {
     invalidEnvironment.push("CONTACT_EMAIL");
@@ -334,7 +360,7 @@ export async function POST(request: Request) {
       {
         status: "error",
         message:
-          "El envío por correo no está disponible en este momento. Inténtalo nuevamente más tarde.",
+          "El formulario no est\u00e1 disponible en este momento. Int\u00e9ntalo m\u00e1s tarde o escr\u00edbenos por WhatsApp.",
       },
       503,
     );
@@ -389,7 +415,7 @@ export async function POST(request: Request) {
         {
           status: "error",
           message:
-            "No pudimos enviar la solicitud. Revisa los datos e inténtalo nuevamente.",
+            "No pudimos enviar la solicitud. Revisa los datos e int\u00e9ntalo nuevamente.",
         },
         502,
       );
@@ -406,7 +432,7 @@ export async function POST(request: Request) {
       {
         status: "error",
         message:
-          "No pudimos enviar la solicitud. Inténtalo nuevamente en unos minutos.",
+          "No pudimos enviar la solicitud. Int\u00e9ntalo m\u00e1s tarde o escr\u00edbenos por WhatsApp.",
       },
       502,
     );
@@ -416,6 +442,6 @@ export async function POST(request: Request) {
   return jsonResponse({
     status: "sent",
     message:
-      "El servidor de correo aceptó tu solicitud para envío. La entrega final depende del proveedor de correo.",
+      "Recibimos tu solicitud. La entrega final depende del proveedor de correo.",
   });
 }

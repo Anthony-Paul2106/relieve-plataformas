@@ -45,7 +45,7 @@ function AboutIcon({ name }: { name: AboutIconName }) {
 }
 
 export function AboutSection() {
-  const aboutImage = getExistingPublicImage("/images/servicios/nosotros.webp");
+  const aboutImage = getExistingPublicImage("/images/servicios/nosotros.avif");
 
   return (
     <section className="about section" id="nosotros" aria-labelledby="about-title">
@@ -57,21 +57,22 @@ export function AboutSection() {
           </div>
           <span className="about-title-rule" aria-hidden="true" />
           <h2 id="about-title">
-            <span>Plataformas</span>
-            <span>elevadoras para</span>
-            <span className="about-title-accent">cada proyecto</span>
+            <span>Opciones de alquiler</span>
+            <span>de plataformas</span>
+            <span className="about-title-accent">para tu proyecto</span>
           </h2>
           <div className="about-copy-body">
             <p>
-              ELEVA coordina opciones de alquiler de plataformas elevadoras para
-              trabajos en altura en Arequipa. Cada solicitud se revisa según la
-              tarea, el alcance requerido, la ubicación y la fecha.
+              ELEVA coordina solicitudes de alquiler de plataformas elevadoras
+              para trabajos en altura en Arequipa. Revisamos el tipo de trabajo,
+              el alcance requerido, la ubicación y la fecha para orientar cada
+              cotización.
             </p>
             <p>
-              Los equipos disponibles pueden ser propios o de proveedores
-              asociados. El modelo, la configuración, la documentación, el
-              operador, la cobertura y las condiciones se confirman antes de
-              preparar la cotización.
+              La disponibilidad puede corresponder a unidades propias o de
+              proveedores asociados. El modelo, la configuración y las
+              condiciones aplicables se confirman antes de preparar la
+              cotización.
             </p>
           </div>
         </div>
@@ -83,7 +84,7 @@ export function AboutSection() {
             {aboutImage ? (
               <Image
                 src={aboutImage}
-                alt="Plataforma elevadora naranja junto a un edificio durante un trabajo de instalación."
+                alt="Imagen ilustrativa de una plataforma elevadora junto a la fachada de un edificio."
                 fill
                 sizes="(max-width: 380px) calc(100vw - 72px), (max-width: 760px) calc(100vw - 80px), (max-width: 1050px) 46vw, (max-width: 1280px) min(45vw, 540px), 540px"
               />

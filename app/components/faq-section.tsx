@@ -12,9 +12,9 @@ export function FaqSection() {
       <header className="faq-heading">
         <span className="faq-heading-mark" aria-hidden="true" />
         <div>
-          <span className="faq-kicker">CENTRO DE AYUDA</span>
+          <span className="faq-kicker">INFORMACIÓN PARA TU SOLICITUD</span>
           <h2 id="faq-title">Preguntas frecuentes</h2>
-          <p>{"Resolvemos tus dudas antes de solicitar una cotizaci\u00f3n."}</p>
+          <p>{"Conoce qu\u00e9 informaci\u00f3n necesitamos para revisar tu solicitud de alquiler."}</p>
         </div>
       </header>
 
@@ -77,14 +77,14 @@ export function FaqSection() {
       </div>
 
       <footer className="faq-contact">
-        <p>{"\u00bfTienes otra consulta?"}</p>
+        <p>{"\u00bfNecesitas revisar otro detalle?"}</p>
         <a
           className="faq-contact-button"
           href={whatsappLinks.project}
           target="_blank"
           rel="noopener noreferrer"
         >
-          {"Cont\u00e1ctanos"}
+          {"Consultar por WhatsApp"}
           <span aria-hidden="true">{"\u2197"}</span>
         </a>
       </footer>
